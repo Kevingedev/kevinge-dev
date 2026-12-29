@@ -1,11 +1,47 @@
 import type { APIRoute } from "astro";
 import { Resend } from "resend";
 
-export const POST: APIRoute = async ({ request }) => {
-    const resend = new Resend(import.meta.env.RESEND_API_KEY);
+export const prerender = false;
 
+const EMAIL_PATTERN = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
+
+const HTML_ENTITIES: Record<string, string> = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+};
+
+const escapeHtml = (text: string) =>
+    text.replace(/[&<>"']/g, (char) => HTML_ENTITIES[char]);
+
+const toText = (value: unknown) =>
+    typeof value === "string" ? value.trim() : "";
+
+export const POST: APIRoute = async ({ request }) => {
     try {
-        const { name, email, message } = await request.json();
+        const apiKey = import.meta.env.RESEND_API_KEY;
+        if (!apiKey) {
+            console.error(
+                "[contacto] Falta RESEND_API_KEY: ponla en .env (local) o en las variables de entorno de Vercel."
+            );
+            return new Response(
+                JSON.stringify({
+                    message: "El envío de correo no está configurado.",
+                }),
+                {
+                    status: 503,
+                    headers: { "Content-Type": "application/json" }
+                }
+            );
+        }
+        const resend = new Resend(apiKey);
+
+        const body = await request.json();
+        const name = toText(body?.name).replace(/\s+/g, " ");
+        const email = toText(body?.email);
+        const message = toText(body?.message);
 
         // Simple validation
         if (!name || !email || !message) {
@@ -20,10 +56,29 @@ export const POST: APIRoute = async ({ request }) => {
             );
         }
 
+        if (!EMAIL_PATTERN.test(email)) {
+            return new Response(
+                JSON.stringify({
+                    message: "El email no es válido.",
+                }),
+                {
+                    status: 400,
+                    headers: { "Content-Type": "application/json" }
+                }
+            );
+        }
+
+        // Lo que escribe el visitante nunca entra sin escapar en el HTML
+        const safeName = escapeHtml(name);
+        const safeEmail = escapeHtml(email);
+        const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
+        const mailtoAddress = encodeURIComponent(email).replace("%40", "@");
+
         // Email sending via Resend
         const { data: resendData, error } = await resend.emails.send({
             from: "Kevin Portfolio <onboarding@resend.dev>",
             to: ["kevingerardoruiz.2001@gmail.com"],
+            replyTo: email,
             subject: `🚀 Nuevo Proyecto: Mensaje de ${name}`,
             html: `
         <!DOCTYPE html>
@@ -51,16 +106,16 @@ export const POST: APIRoute = async ({ request }) => {
               <div class="content">
                 <div class="field">
                   <div class="label">Remitente</div>
-                  <div class="value">${name}</div>
+                  <div class="value">${safeName}</div>
                 </div>
                 <div class="field">
                   <div class="label">Email de contacto</div>
-                  <div class="value"><a href="mailto:${email}" style="color: #ffffff; text-decoration: underline;">${email}</a></div>
+                  <div class="value"><a href="mailto:${mailtoAddress}" style="color: #ffffff; text-decoration: underline;">${safeEmail}</a></div>
                 </div>
                 <div class="field">
                   <div class="label">Mensaje</div>
                   <div class="message-box">
-                    <div class="value">${message.replace(/\n/g, '<br>')}</div>
+                    <div class="value">${safeMessage}</div>
                   </div>
                 </div>
               </div>

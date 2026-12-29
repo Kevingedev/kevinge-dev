@@ -1,10 +1,11 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import "../styles/global.css";
+import "lenis/dist/lenis.css";
 import { useTranslations, type Locale } from "../i18n";
 
 interface Props {
-	locale?: Locale;
+  locale?: Locale;
 }
 
 const { locale = "en" } = Astro.props;
@@ -13,99 +14,69 @@ const { t } = useTranslations(locale);
 
 <!doctype html>
 <html lang={locale} data-theme="dark">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/png" href="/favicon.png" />
-		<meta name="generator" content={Astro.generator} />
-		<meta
-			name="description"
-			content={t("layout.description")}
-		/>
-		<link rel="canonical" href={locale === "en" ? "/" : `/${locale}/`} />
-		<title>{t("layout.title")}</title>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-			rel="stylesheet"
-		/>
-		<link
-			rel="stylesheet"
-			type="text/css"
-			href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-		/>
-	</head>
-	<body>
-		<Navbar locale={locale} />
-		<slot />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={t("layout.description")} />
+    <link rel="canonical" href={locale === "en" ? "/" : `/${locale}/`} />
+    <title>{t("layout.title")}</title>
+    <script is:inline>
+      // Antes de pintar: tema guardado y estado de la portada, para que no parpadeen
+      {
+        const root = document.documentElement;
+        let theme, seen;
+        try {
+          theme = localStorage.getItem("theme");
+          seen = sessionStorage.getItem("intro");
+        } catch {}
+        if (theme === "light") root.dataset.theme = theme;
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        root.classList.add(seen || calm ? "skip-intro" : "intro");
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Navbar locale={locale} />
+    <slot />
+  </body>
 </html>
 
-<style is:global>
-	:root {
-		/* Shared Colors */
-		--color-primary: #ef4444;
-		--color-primary-dark: #dc2626;
-		--color-primary-glow: rgba(239, 68, 68, 0.4);
+<script>
+  import Lenis from "lenis";
 
-		/* Dark Theme (Default) */
-		--bg-primary: #050000;
-		--bg-secondary: #0a0101;
-		--bg-accent: rgba(5, 0, 0, 0.8);
-		--text-primary: #ffffff;
-		--text-secondary: #94a3b8; /* slate-400 */
-		--text-muted: #fca5a5;
-		--border-color: rgba(239, 68, 68, 0.1);
-		--card-bg: rgba(10, 1, 1, 0.95);
-		--nav-bg: rgba(5, 0, 0, 0.2);
-		--glass-bg: rgba(255, 255, 255, 0.03);
-		--hero-glow: rgba(69, 10, 10, 0.4);
-		--avatar-bg: linear-gradient(135deg, #1a0505 0%, #0a0000 100%);
-	}
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-	html[data-theme="light"] {
-		--bg-primary: #ffffff;
-		--bg-secondary: #f8fafc;
-		--bg-accent: rgba(255, 255, 255, 0.8);
-		--text-primary: #0f172a;
-		--text-secondary: #475569; /* slate-600 */
-		--text-muted: #ef4444;
-		--border-color: rgba(239, 68, 68, 0.15);
-		--card-bg: rgba(255, 255, 255, 0.95);
-		--nav-bg: rgba(255, 255, 255, 0.2);
-		--glass-bg: rgba(15, 23, 42, 0.05);
-		--hero-glow: rgba(239, 68, 68, 0.1);
-		--avatar-bg: linear-gradient(135deg, #fee2e2 0%, #ffffff 100%);
-	}
+  // Scroll suave con la rueda y en los enlaces a secciones.
+  // En táctil se deja el del sistema, que ya tiene su propia inercia.
+  if (!calm) {
+    new Lenis({
+      autoRaf: true,
+      lerp: 0.085,
+      anchors: {
+        duration: 1.4,
+        easing: (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2),
+      },
+    });
+  }
 
-	html,
-	body {
-		margin: 0;
-		padding: 0;
-		width: 100%;
-		overflow-x: hidden;
-		min-height: 100vh;
-		background-color: var(--bg-primary);
-		color: var(--text-primary);
-		font-family:
-			"Inter",
-			-apple-system,
-			BlinkMacSystemFont,
-			"Segoe UI",
-			Roboto,
-			Oxygen,
-			Ubuntu,
-			Cantarell,
-			sans-serif;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-		transition:
-			background-color 0.3s ease,
-			color 0.3s ease;
-	}
-
-	* {
-		box-sizing: border-box;
-	}
-</style>
+  // Titulares y barras: se rellenan al entrar en pantalla
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("in");
+        reveal.unobserve(target);
+      }
+    },
+    { threshold: 0.35, rootMargin: "0px 0px -8% 0px" },
+  );
+  document.querySelectorAll(".fill, [data-reveal]").forEach((el) => reveal.observe(el));
+</script>

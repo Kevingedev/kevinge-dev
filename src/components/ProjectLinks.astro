@@ -1,0 +1,48 @@
+---
+import type { Project } from "../data/portfolio";
+import { useTranslations, type Locale } from "../i18n";
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const { t } = useTranslations(locale);
+const links = [
+  { href: project.demo, label: t("projects.demo") },
+  { href: project.code, label: t("projects.code") },
+].filter(({ href }) => href);
+---
+
+<ul class="tech">{project.tech.map((name) => <li>{name}</li>)}</ul>
+<p class="links">
+  {
+    links.map(({ href, label }) => (
+      <a class="link" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${project.name}`}>
+        {label}
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M3 13 13 3M5 3h8v8" />
+        </svg>
+      </a>
+    ))
+  }
+</p>
+
+<style>
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 20px;
+    font: 400 14.5px/1.6 var(--mono);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+</style>

@@ -1,0 +1,178 @@
+---
+import { jobs } from "../data/portfolio";
+import { useTranslations, type Locale } from "../i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const { t, tRaw } = useTranslations(locale);
+const title = t("experience.title");
+const texts = tRaw("experience.jobs") as { role: string; tasks: string[] }[];
+
+// Barras a escala real, desde el primer trabajo hasta el mes en que se genera la página
+const today = new Date();
+const now = today.getFullYear() + (today.getMonth() + 1) / 12;
+const first = Math.min(...jobs.map((job) => job.from));
+const percent = (years: number) => (years / (now - first)) * 100;
+const years = Array.from({ length: Math.ceil(now - first) }, (_, i) => first + i)
+  // El año recién empezado se omite para no pisar la marca de hoy
+  .filter((year) => now - year > 0.5);
+---
+
+<section class="band experience" id="experience">
+  <div class="wrap">
+    <h2 class="fill" data-text={title}>{title}</h2>
+
+    <div class="track" data-reveal aria-hidden="true">
+      {
+        jobs.map((job, i) => (
+          <div
+            class="bar"
+            style={`left:${percent(job.from - first)}%;width:${percent((job.to ?? now) - job.from)}%;--color:${job.color};--time:${i ? 0.6 : 1.4}s;--wait:${i ? 0.5 + i * 0.5 : 0}s`}
+          >
+            <span>{job.company}</span>
+          </div>
+        ))
+      }
+    </div>
+    <div class="years" aria-hidden="true">
+      {years.map((year) => <span style={`left:${percent(year - first)}%`}>{year}</span>)}
+      <span class="now">{t("experience.now")}</span>
+    </div>
+
+    <div class="jobs">
+      {
+        jobs.map((job, i) => (
+          <article style={`--color:${job.color}`}>
+            <h3>{job.company}</h3>
+            <p>{texts[i].role}</p>
+            <ul>
+              {texts[i].tasks.map((task) => (
+                <li>{task}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience {
+    --on: var(--panel);
+    background: var(--panel);
+  }
+
+  .track {
+    position: relative;
+    height: clamp(64px, 8vw, 104px);
+    margin-top: clamp(36px, 5vw, 60px);
+  }
+
+  .bar {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 16px;
+    border: 2px dashed var(--soft);
+    border-radius: 6px;
+    overflow: hidden;
+    isolation: isolate;
+    font-weight: 700;
+    line-height: 1.2;
+    transition:
+      color 0.3s var(--wait),
+      border-color 0.3s calc(var(--wait) + 0.6s);
+  }
+
+  .bar::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: var(--color);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--time) var(--wait) var(--ease);
+  }
+
+  .in .bar {
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .in .bar::after {
+    clip-path: inset(0);
+  }
+
+  .years {
+    position: relative;
+    height: 32px;
+    color: var(--soft);
+    font: 400 14.5px var(--mono);
+  }
+
+  .years span {
+    position: absolute;
+    top: 10px;
+  }
+
+  .years .now {
+    right: 0;
+  }
+
+  .jobs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px clamp(28px, 4vw, 56px);
+    margin-top: clamp(36px, 5vw, 60px);
+  }
+
+  h3 {
+    font-size: clamp(26px, 2.1vw, 30px);
+  }
+
+  h3::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 10px;
+    margin-bottom: 18px;
+    border-radius: 2px;
+    background: var(--color);
+  }
+
+  .jobs p {
+    margin-top: 10px;
+    text-wrap: balance;
+    color: var(--soft);
+  }
+
+  .jobs ul {
+    display: grid;
+    gap: 10px;
+    max-width: 56ch;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 1000px) {
+    .bar span {
+      display: none;
+    }
+
+    /* En una columna, primero el trabajo actual */
+    .jobs {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .years .now {
+      display: none;
+    }
+  }
+</style>

@@ -1,108 +1,107 @@
 {
+  "layout": {
+    "title": "Kevin Ruiz, full-stack developer",
+    "description": "Portfolio of Kevin Ruiz, full-stack developer. End-to-end web applications with Laravel, PHP, Vue, Astro and Next.js."
+  },
   "nav": {
-    "about": "About",
+    "main": "Main",
+    "home": "Kevin Ruiz, home",
     "projects": "Projects",
+    "experience": "Experience",
+    "stack": "Tech stack",
     "contact": "Contact",
-    "hireMe": "Hire Me"
+    "language": "Cambiar a español",
+    "theme": "Switch between light and dark mode",
+    "menu": "Open or close the menu"
   },
   "hero": {
-    "available": "AVAILABLE FOR WORK",
-    "heading": "Building digital",
-    "headingHighlight": "experiences.",
-    "subtitle": {
-      "beforeName": "I'm ",
-      "afterName": ", a Full-Stack Developer with ",
-      "experienceText": "+ three years of experience",
-      "afterExperience": ", passionate about creating innovative solutions and bringing ideas to life through code."
+    "section": "Introduction",
+    "who": "Kevin Ruiz, full-stack developer",
+    "heading": ["I build", "what you see", "and what", "you don't."],
+    "lead": "More than three years building web applications end to end, from the database to the very last button.",
+    "projects": "See projects",
+    "contact": "Let's talk",
+    "avatarAlt": "Illustration of Kevin Ruiz",
+    "available": "Open to freelance",
+    "interface": "Interface",
+    "server": "Server",
+    "data": "Data",
+    "json": {
+      "available": "freelance",
+      "interface": "interface",
+      "server": "server",
+      "data": "data"
     },
-    "seeMyWork": "See My Work",
-    "experience": "Experience",
-    "contactMe": "Contact Me"
-  },
-  "experience": {
-    "title": "Work",
-    "titleHighlight": "Experience",
-    "closeAria": "Close modal",
-    "jobs": [
-      {
-        "date": "2025 - 2026",
-        "role": "Full Stack Web Development",
-        "company": "PE\u00d1ASCAL F5",
-        "description": "Intensive bootcamp focused on learning modern technologies and agile methodologies. Led teams as Scrum Master and Product Owner, managing tasks and planning under the Scrum framework. Developed Full Stack applications using Python for the backend and Vue for the frontend, with persistence in SQLite and MongoDB."
-      },
-      {
-        "date": "2021 - 2025",
-        "role": "Full-Stack Developer",
-        "company": "ALL AMERICAN TRAVEL",
-        "description": "Led the evolution and maintenance of the main system, migrating the infrastructure from native PHP to Laravel to improve scalability. Implemented new functionalities and crucial sales reports, managing data persistence with MySQL and SQL Server."
-      }
-    ]
+    "seam": "Move the line that separates the frontend from the backend"
   },
   "projects": {
-    "title": "Featured",
-    "titleHighlight": "Projects",
-    "prevAria": "Previous project",
-    "nextAria": "Next project",
-    "list": [
+    "title": "Projects",
+    "team": "Team project with classmates from Peñascal F5.",
+    "demo": "Live demo",
+    "code": "Code",
+    "screenshot": "Screenshot of {name}",
+    "descriptions": {
+      "flow-movies": "A web application that uses an API to search for movies and series and view detailed information about them.",
+      "sugoi": "For anime and manga lovers: lists of favorites, watched and pending titles, and a forum to discuss them.",
+      "gourmet": "An online store for pre-cooked food, with a catalog by category, search, favorites and a cart.",
+      "unity-sales": "Sales and inventory management, with built-in intelligence to support the company's decisions.",
+      "cv-analyzer": "An intelligent résumé analyzer that helps optimize personnel selection.",
+      "frog-game": "A logic game for Android phones, built in Java with Android Studio."
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "now": "Today",
+    "jobs": [
       {
-        "title": "Flow Movies",
-        "description": "I developed this web application that, through an API, allows users to search for movies and series online, viewing detailed information about them."
+        "role": "Full-Stack Developer, 2021 to 2025",
+        "tasks": [
+          "Led the evolution and maintenance of the main system.",
+          "Migrated the infrastructure from native PHP to Laravel to improve scalability.",
+          "Built new features and sales reports on MySQL and SQL Server."
+        ]
       },
       {
-        "title": "Sugoi",
-        "description": "A project for Anime and Manga lovers, where you can create your lists of favorites, watched, and pending. Plus interact in the web forum. (Project in collaboration with classmates from Pe\u00f1ascal F5)"
+        "role": "Full stack web development bootcamp, 2025 to 2026",
+        "tasks": [
+          "Led teams as Scrum Master and Product Owner, in charge of tasks and planning.",
+          "Developed applications with Python on the backend and Vue on the frontend, using SQLite and MongoDB."
+        ]
       },
       {
-        "title": "Unity Sales",
-        "description": "I developed this modern sales and inventory management web application designed to optimize business operations, including intelligence to facilitate decision-making within the company."
-      },
-      {
-        "title": "E-Commerce (Gourmet on the Go)",
-        "description": "I developed this modern online store focused on selling pre-cooked food. (Project in collaboration with classmates from Pe\u00f1ascal F5)"
-      },
-      {
-        "title": "CV Analyzer",
-        "description": "Development of an Intelligent Curriculum Analyzer to optimize personnel selection."
-      },
-      {
-        "title": "Frog Game",
-        "description": "Frog Game is a mobile logic game developed for Android, implemented in Java and using Android Studio."
+        "role": "Full-Stack Developer, 2026 to present",
+        "tasks": [
+          "Maintain a range of systems and solve the problems that come up in them.",
+          "Develop landing pages and headless applications."
+        ]
       }
     ]
   },
-  "projectModal": {
-    "titlePrefix": "Project",
-    "about": "About the Project",
-    "technologies": "Technologies Used",
-    "liveDemo": "Live Demo",
-    "githubRepo": "GitHub Repo",
-    "closeAria": "Close modal"
+  "stack": {
+    "title": "Tech stack",
+    "lead": "Pick a project or job to see what it was built with, or a technology to see where I have used it.",
+    "groups": {
+      "interface": "Interface",
+      "server": "Server",
+      "data": "Data",
+      "mobile": "Mobile"
+    },
+    "also": "I have also worked with React, WordPress, jQuery, Bootstrap, C, C# and Git."
   },
   "contact": {
-    "badge": "Contact",
-    "heading": "Do you have a project in mind?",
-    "headingHighlight": "Let's talk.",
-    "description": "I am open to freelance work and collaborative projects. Feel free to reach out to discuss opportunities \u2014 I am excited to work with you.",
-    "nameLabel": "Name",
-    "namePlaceholder": "Your Name",
-    "emailLabel": "Email",
-    "emailPlaceholder": "your@email.com",
-    "messageLabel": "Message",
-    "messagePlaceholder": "Let me know how I can help you!",
-    "sendButton": "Send Message",
-    "sendingButton": "Sending...",
-    "successMessage": "Message sent successfully!",
-    "errorMessage": "Something went wrong.",
-    "serverError": "Error connecting to the server."
-  },
-  "techCarousel": {
-    "title": "Trusted Technologies"
+    "heading": "Do you have a project in mind? Let's talk.",
+    "description": "I am open to freelance work and collaborative projects. Tell me what you need and I will get back to you.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending",
+    "sent": "Message sent",
+    "success": "Thanks for writing. I will reply to the email address you left.",
+    "invalid": "Check the form: a field is missing or the email address is not valid.",
+    "error": "The message could not be sent. Your text is still here; you can also write to me at {email}."
   },
   "footer": {
-    "rights": "\u00a9 {year} Kevin Ruiz. All rights reserved."
-  },
-  "layout": {
-    "description": "Kevin Ruiz - Full Stack Developer Portfolio",
-    "title": "Kevin Ruiz - Portfolio"
+    "rights": "© {year} Kevin Ruiz"
   }
 }

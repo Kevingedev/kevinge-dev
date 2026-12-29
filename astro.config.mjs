@@ -11,7 +11,9 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  output: 'server',
+  // Las páginas y sus imágenes se generan en el build.
+  // Lo que necesite servidor lo indica con `export const prerender = false`.
+  output: 'static',
   adapter: vercel(),
 
   i18n: {
