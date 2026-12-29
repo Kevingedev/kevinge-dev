@@ -119,23 +119,22 @@ export const jobs: Job[] = [
     company: "Zorraquino",
     from: 2026,
     color: "var(--red)",
-    // Al rellenarlo, Zorraquino aparece también en la sección de tecnologías
-    tech: [],
+    tech: ["PHP", "WordPress", "Nuxt", "SQL"],
   },
 ];
 
 /** Tecnologías por grupo; la clave es la de stack.groups en i18n */
 export const techGroups = {
-  interface: ["Vue", "Astro", "Next.js", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"],
-  server: ["Laravel", "PHP", "Python"],
-  data: ["MySQL", "SQL Server", "Supabase", "MongoDB", "SQLite", "JSON Server"],
+  interface: ["Vue", "Nuxt", "Astro", "Next.js", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"],
+  server: ["Laravel", "PHP", "WordPress", "Python"],
+  data: ["SQL", "MySQL", "SQL Server", "Supabase", "MongoDB", "SQLite", "JSON Server"],
   mobile: ["Java", "Kotlin"],
 };
 
-/** Con qué está hecho cada trabajo, solo con tecnologías que salen en techGroups */
+/** Con qué está hecho cada trabajo, solo con tecnologías que salen en techGroups. Primero, el empleo actual */
 const listed = new Set(Object.values(techGroups).flat());
 export const works = [
-  ...jobs.filter(({ tech }) => tech.length).map(({ company, tech }) => ({ name: company, tech })),
+  ...[...jobs].reverse().map(({ company, tech }) => ({ name: company, tech })),
   ...[...featured, ...others].map(({ name, tech }) => ({
     name,
     tech: tech.filter((item) => listed.has(item)),

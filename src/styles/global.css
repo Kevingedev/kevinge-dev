@@ -136,7 +136,7 @@ h3 {
 }
 
 .fill.in::before {
-  clip-path: inset(-10% -2% -20% 101%);
+  clip-path: inset(-10% -2% -20% 102%);
 }
 
 .fill.in::after {

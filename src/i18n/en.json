@@ -18,7 +18,7 @@
     "section": "Introduction",
     "who": "Kevin Ruiz, full-stack developer",
     "heading": ["I build", "what you see", "and what", "you don't."],
-    "lead": "More than three years building web applications end to end, from the database to the very last button.",
+    "lead": "More than five years building web applications end to end, from the database to the very last button.",
     "projects": "See projects",
     "contact": "Let's talk",
     "avatarAlt": "Illustration of Kevin Ruiz",
@@ -86,7 +86,7 @@
       "data": "Data",
       "mobile": "Mobile"
     },
-    "also": "I have also worked with React, WordPress, jQuery, Bootstrap, C, C# and Git."
+    "also": "I have also worked with React, jQuery, Bootstrap, C, C# and Git."
   },
   "contact": {
     "heading": "Do you have a project in mind? Let's talk.",

@@ -18,7 +18,7 @@
     "section": "Presentación",
     "who": "Kevin Ruiz, desarrollador full-stack",
     "heading": ["Desarrollo", "lo que se ve", "y lo que no."],
-    "lead": "Más de tres años creando aplicaciones web de punta a punta, desde la base de datos hasta el último botón.",
+    "lead": "Más de cinco años creando aplicaciones web de punta a punta, desde la base de datos hasta el último botón.",
     "projects": "Ver proyectos",
     "contact": "Hablemos",
     "avatarAlt": "Ilustración de Kevin Ruiz",
@@ -86,7 +86,7 @@
       "data": "Datos",
       "mobile": "Móvil"
     },
-    "also": "También he trabajado con React, WordPress, jQuery, Bootstrap, C, C# y Git."
+    "also": "También he trabajado con React, jQuery, Bootstrap, C, C# y Git."
   },
   "contact": {
     "heading": "¿Tienes un proyecto en mente? Hablemos.",
